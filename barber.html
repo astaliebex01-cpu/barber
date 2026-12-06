@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salon Carthage – Barbier à Tunis</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&amp;family=Karla:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceff1;--ink:#101820;--mut:#56626e;--card:#fff;--line:#cfd6dc;--red:#c8102e;--blue:#1f4e9c;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1419;--ink:#eceff1;--mut:#9aa7b3;--card:#171e26;--line:#2a3441;--red:#ef4a63;--blue:#6e9bea}}
+:root[data-theme="dark"]{--bg:#0f1419;--ink:#eceff1;--mut:#9aa7b3;--card:#171e26;--line:#2a3441;--red:#ef4a63;--blue:#6e9bea}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:.95;margin:0;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h2{font-size:clamp(2.2rem,6vw,3.6rem);margin-bottom:12px}
+.lead{color:var(--mut);max-width:56ch;margin:0 0 36px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;max-width:1040px;margin:0 auto}
+.logo{font:900 1.6rem "Big Shoulders Display",Impact,sans-serif;text-decoration:none}
+nav div a{margin-left:20px;text-decoration:none;font-weight:600}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:14px 26px;border-radius:4px;font-weight:700;text-decoration:none;border:0;font-size:1rem;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--red);color:#fff}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.hero{display:grid;grid-template-columns:1.6fr .5fr;gap:40px;align-items:stretch;padding:40px 0 72px}
+.hero h1{font-size:clamp(3.4rem,11vw,7.6rem);text-transform:uppercase}
+.hero p{font-size:1.15rem;max-width:44ch;color:var(--mut);margin:22px 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.pole{min-height:320px;border-radius:999px;border:6px solid var(--ink);background:repeating-linear-gradient(135deg,var(--red) 0 22px,var(--card) 22px 44px,var(--blue) 44px 66px,var(--card) 66px 88px);background-size:124px 124px;animation:spin 3s linear infinite}
+@keyframes spin{to{background-position:0 -124px}}
+@media (prefers-reduced-motion:reduce){.pole{animation:none}}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:14px 0;font-weight:700}
+.svc{list-style:none;margin:0;padding:0}
+.svc li{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.svc b{font-size:1.1rem}
+.svc small{color:var(--mut);display:block}
+.svc .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.svc .pr{font:900 1.6rem "Big Shoulders Display",Impact,sans-serif}
+.book{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:28px;display:grid;gap:24px}
+.book fieldset{border:0;margin:0;padding:0}
+.book legend{font-weight:700;margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips span{display:block;padding:9px 14px;border:2px solid var(--line);border-radius:4px;font-weight:600}
+.chips input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.chips input:disabled+span{opacity:.35;text-decoration:line-through}
+.chips input:disabled{cursor:not-allowed}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+input[type=text],input[type=tel],input[type=date]{width:100%;padding:12px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+.sum{border-left:6px solid var(--red);padding:6px 16px;background:var(--bg);min-height:58px}
+.err{color:var(--red);font-weight:700;min-height:1.4em;margin:0}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.team>div{border-top:6px solid var(--red);padding-top:14px}
+.team>div:nth-child(3n+2){border-color:var(--blue)}
+.team>div:nth-child(3n){border-color:var(--ink)}
+.team .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;margin-bottom:12px;background:var(--line)}
+.team .ini{aspect-ratio:1;border-radius:6px;background:var(--line);display:grid;place-items:center;font:900 4.5rem "Big Shoulders Display",Impact,sans-serif;color:var(--mut);margin-bottom:12px}
+.team h3{font-size:2rem}
+.team p{margin:6px 0 0;color:var(--mut)}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev blockquote{margin:0;padding:20px;border:1px solid var(--line);background:var(--card);border-radius:6px}
+.rev cite{display:block;margin-top:10px;font-weight:700;font-style:normal}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+table{width:100%;border-collapse:collapse}
+td{padding:9px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:700}
+tr.today td{color:var(--red)}
+footer{border-top:2px solid var(--ink);padding:28px 0 40px;color:var(--mut);font-size:.95rem}
+.tg{background:none;border:2px solid var(--line);color:var(--ink);border-radius:4px;padding:6px 10px;cursor:pointer;font:inherit;margin-left:16px}
+.book{grid-template-columns:minmax(0,1fr)}
+.book>*,.book fieldset{min-width:0}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;max-width:100%}
+.day{position:relative;flex:0 0 78px}
+.day input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;margin:0}
+.day span{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border:2px solid var(--line);border-radius:6px;line-height:1.2}
+.day b{font:900 1.8rem "Big Shoulders Display",Impact,sans-serif}
+.day small{color:var(--mut);font-size:.8rem}
+.day input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day input:checked+span small{color:inherit}
+.day input:disabled+span{opacity:.35}
+.day input:disabled{cursor:not-allowed}
+.day input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.tgrp{flex-basis:100%;margin:10px 0 0;font-weight:700;color:var(--mut)}
+#adm{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;overflow:auto;z-index:20;padding:20px}
+#adm.on{display:block}
+.pn{max-width:640px;margin:0 auto;background:var(--card);border-radius:8px;padding:24px}
+.pn h3{font-size:2rem;margin:22px 0 8px}
+.pn h3:first-child{margin-top:0}
+.pn input{width:100%;padding:10px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px}
+.pn .lead{margin-bottom:12px}
+.ar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-bottom:8px}
+.ar input{flex:1 1 140px;min-width:0}
+.pn .phb{position:relative;flex:0 0 72px;height:72px;border:2px dashed var(--line);border-radius:6px;display:grid;place-items:center;overflow:hidden;font-weight:700;font-size:.8rem;text-align:center;cursor:pointer}
+.pn .phb img{width:100%;height:100%;object-fit:cover}
+.pn .phb input{position:absolute;inset:0;opacity:0;margin:0;padding:0;height:100%;cursor:pointer}
+.ar input.n{flex:0 0 84px}
+.sm{padding:9px 14px}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.pole{min-height:70px;border-radius:999px}.team,.rev,.info,.row{grid-template-columns:1fr}nav div a.h{display:none}section{padding:52px 0}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#" id="lg">SALON CARTHAGE</a><div><a class="h" href="#services">Tarifs</a><a class="h" href="#equipe">Équipe</a><a href="#rdv">Réserver</a><button class="tg" id="tg" aria-label="Changer le thème">Thème</button></div></nav>
+
+<main class="wrap">
+<div class="hero">
+  <div>
+    <h1>Coupe nette.<br>Barbe propre.<br>Sans attendre.</h1>
+    <p>Barbier au cœur de Tunis depuis 2014. Réservez votre créneau en 30 secondes, on vous confirme sur WhatsApp.</p>
+    <div class="cta"><a class="btn" href="#rdv">Réserver un créneau</a><a class="btn ghost" href="#services">Voir les tarifs</a></div>
+  </div>
+  <div class="pole" role="img" aria-label="Enseigne de barbier"></div>
+</div>
+<div class="facts"><span>Ouvert du lundi au samedi</span><span>9h – 20h</span><span>Sur rendez-vous ou sans</span><span>Paiement en espèces ou par carte</span></div>
+
+<section id="services">
+  <h2>Tarifs</h2>
+  <p class="lead">Des prix fixes, affichés avant de s’asseoir. Pas de surprise à la caisse.</p>
+  <ul class="svc" id="svc"></ul>
+</section>
+
+<section id="rdv">
+  <h2>Réserver</h2>
+  <p class="lead">Choisissez votre prestation, votre barbier et l’heure. Votre demande part sur WhatsApp et nous confirmons rapidement.</p>
+  <div class="book">
+    <fieldset><legend>1. Prestation</legend><div class="chips" id="fs"></div></fieldset>
+    <fieldset><legend>2. Barbier</legend><div class="chips" id="fb"></div></fieldset>
+    <fieldset><legend>3. Jour</legend><div class="days" id="days"></div><input type="hidden" id="fd"></fieldset>
+    <fieldset><legend>4. Heure</legend><div class="chips" id="ft"></div></fieldset>
+    <div class="row">
+      <div><label for="fn"><b>Votre prénom</b></label><input type="text" id="fn" autocomplete="given-name"></div>
+      <div><label for="fp"><b>Votre téléphone</b></label><input type="tel" id="fp" autocomplete="tel"></div>
+    </div>
+    <div class="sum" id="sum" aria-live="polite">Choisissez une prestation pour voir le total.</div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" id="go">Envoyer ma demande sur WhatsApp</button>
+  </div>
+</section>
+
+<section id="equipe">
+  <h2>L’équipe</h2>
+  <p class="lead">Trois barbiers, trois styles. Demandez celui qui vous correspond.</p>
+  <div class="team" id="team"></div>
+</section>
+
+<section>
+  <h2>Ils reviennent</h2>
+  <p class="lead">Exemples d’avis. Remplacez-les par ceux de vos vrais clients.</p>
+  <div class="rev">
+    <blockquote>Le meilleur dégradé que j’ai eu à Tunis. Je ne vais plus ailleurs.<cite>Mehdi, client depuis 2 ans</cite></blockquote>
+    <blockquote>Réservation facile, aucune attente, et la barbe est parfaite.<cite>Sami</cite></blockquote>
+    <blockquote>J’y emmène mon fils. Il adore, et moi aussi.<cite>Walid</cite></blockquote>
+  </div>
+</section>
+
+<section id="infos">
+  <div class="info">
+    <div>
+      <h2>Horaires</h2>
+      <table id="hrs"></table>
+    </div>
+    <div>
+      <h2>Venir</h2>
+      <p>12 Rue de Marseille<br>Centre-ville, Tunis</p>
+      <p>Téléphone : <a href="tel:+21612345678">+216 12 345 678</a></p>
+      <p><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Rue+de+Marseille+Tunis" target="_blank" rel="noopener">Ouvrir dans Maps</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> <span id="fn2">Salon Carthage</span>. Tous droits réservés. <button class="tg" id="ab">Admin</button></div></footer>
+<div id="adm" role="dialog" aria-modal="true" aria-label="Administration"><div class="pn" id="pn"></div></div>
+
+<script id="cfg" type="application/json">{"name":"Salon Carthage","wa":"21699302203","code":"0000","services":[{"n":"Coupe classique","min":30,"p":25},{"n":"Dégradé (fade)","min":40,"p":30},{"n":"Barbe et contour","min":25,"p":20},{"n":"Coupe + barbe","min":60,"p":45},{"n":"Rasage serviette chaude","min":40,"p":30},{"n":"Coupe enfant","min":25,"p":18},{"n":"Soin visage et vapeur","min":30,"p":35}],"team":[{"n":"Karim","d":"Fondateur. Dégradés nets et coupes classiques. 12 ans de métier."},{"n":"Yassine","d":"Spécialiste barbe et rasage à la serviette chaude."},{"n":"Anis","d":"Coupes tendance et enfants. Patient, précis, rapide."}]}</script>
+<script>
+var SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+/* ===== VALEURS PAR DÉFAUT (l’admin du site les remplace) ===== */
+var CFG={
+  wa:"21612345678", /* numéro WhatsApp, sans + ni espaces */
+  services:[
+    {n:"Coupe classique",min:30,p:25},
+    {n:"Dégradé (fade)",min:40,p:30},
+    {n:"Barbe et contour",min:25,p:20},
+    {n:"Coupe + barbe",min:60,p:45},
+    {n:"Rasage serviette chaude",min:40,p:30},
+    {n:"Coupe enfant",min:25,p:18},
+    {n:"Soin visage et vapeur",min:30,p:35}
+  ],
+  name:'Salon Carthage',code:'0000',
+  team:[{n:'Karim',d:'Fondateur. Dégradés nets et coupes classiques. 12 ans de métier.'},{n:'Yassine',d:'Spécialiste barbe et rasage à la serviette chaude.'},{n:'Anis',d:'Coupes tendance et enfants. Patient, précis, rapide.'}],
+  barbers:[],
+  open:9,close:20, /* heures d’ouverture */
+  closedDay:0 /* 0 = dimanche */
+};
+try{var saved=JSON.parse(document.getElementById('cfg').textContent);for(var q in saved)CFG[q]=saved[q]}catch(e){}
+/* ========================================= */
+var $=function(i){return document.getElementById(i)};
+var days=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+
+/* Rendu : nom, tarifs, équipe, choix de réservation */
+function refresh(){
+  CFG.barbers=['Peu importe'].concat(CFG.team.map(function(t){return t.n}));
+  var u=$('svc');u.textContent='';
+  CFG.services.forEach(function(s){
+    var li=el('li'),d=el('div');
+    d.appendChild(el('b',null,s.n));d.appendChild(el('small',null,s.min+' min'));
+    li.appendChild(d);li.appendChild(el('span','dots'));li.appendChild(el('span','pr',s.p+' DT'));
+    u.appendChild(li);
+  });
+  var tm=$('team');tm.textContent='';
+  CFG.team.forEach(function(m){var d=el('div'),f;
+    if(m.img&&m.img.indexOf('data:image/')===0){f=document.createElement('img');f.src=m.img;f.alt=m.n;f.className='ph'}else f=el('div','ini',(m.n||'?').charAt(0).toUpperCase());
+    d.appendChild(f);d.appendChild(el('h3',null,m.n));d.appendChild(el('p',null,m.d));tm.appendChild(d)});
+  $('lg').textContent=CFG.name.toUpperCase();$('fn2').textContent=CFG.name;document.title=CFG.name+' – Barbier à Tunis';
+  chips($('fs'),'s',CFG.services.map(function(s){return s.n+' · '+s.p+' DT'}),upd);
+  chips($('fb'),'b',CFG.barbers,slots);
+  upd();
+}
+
+/* Horaires */
+var d0=new Date().getDay();
+[1,2,3,4,5,6,0].forEach(function(i){
+  var tr=document.createElement("tr");if(i===d0)tr.className="today";
+  var a=el("td",null,days[i][0].toUpperCase()+days[i].slice(1)),b=el("td",null,i===CFG.closedDay?"Fermé":CFG.open+"h – "+CFG.close+"h");
+  tr.appendChild(a);tr.appendChild(b);$("hrs").appendChild(tr);
+});
+$("yr").textContent=new Date().getFullYear();
+
+/* Puces */
+function chips(box,name,items,onchg){
+  box.textContent='';
+  items.forEach(function(it,k){
+    var l=el("label"),i=document.createElement("input");
+    i.type="radio";i.name=name;i.value=k;
+    l.appendChild(i);l.appendChild(el("span",null,it));box.appendChild(l);
+  });
+  box.onchange=onchg;
+}
+chips($("fs"),"s",CFG.services.map(function(s){return s.n+" · "+s.p+" DT"}),upd);
+chips($("fb"),"b",CFG.barbers,slots);
+
+function val(n){var c=document.querySelector('input[name="'+n+'"]:checked');return c?+c.value:-1}
+
+/* Date */
+var dt=$('fd'),now=new Date(),mois=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+var ds=$('days');
+for(var k=0;k<14;k++){
+  var d=new Date();d.setDate(d.getDate()+k);
+  var l=el('label','day'),i=document.createElement('input');
+  i.type='radio';i.name='d';i.value=iso(d);i.disabled=d.getDay()===CFG.closedDay;
+  var s=el('span');
+  s.appendChild(el('small',null,k===0?'Aujourd’hui':days[d.getDay()].slice(0,3)+'.'));
+  s.appendChild(el('b',null,String(d.getDate())));
+  s.appendChild(el('small',null,mois[d.getMonth()]));
+  l.appendChild(i);l.appendChild(s);ds.appendChild(l);
+}
+ds.addEventListener('change',function(e){dt.value=e.target.value;$('err').textContent='';slots();});
+
+/* Créneaux (certains sont déjà pris : simulation, à remplacer par un vrai agenda plus tard) */
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
+function slots(){
+  var box=$("ft");box.textContent="";
+  if(!dt.value){box.appendChild(el("span",null,"Choisissez d’abord une date."));upd();return}
+  var today=dt.value===iso(new Date()),nowMin=new Date().getHours()*60+new Date().getMinutes();
+  var grp='';
+  for(var m=CFG.open*60;m<CFG.close*60;m+=30){
+    var t=Math.floor(m/60)+"h"+String(m%60).padStart(2,"0");
+    var g=m<720?'Matin':m<1020?'Après-midi':'Soir';
+    if(g!==grp){grp=g;box.appendChild(el('p','tgrp',g))}
+    var l=el("label"),i=document.createElement("input");
+    i.type="radio";i.name="t";i.value=t;
+    i.disabled=(today&&m<=nowMin+30)||hash(dt.value+val("b")+t)%5===0;
+    l.appendChild(i);l.appendChild(el("span",null,t));box.appendChild(l);
+  }
+  upd();
+}
+$("ft").addEventListener("change",upd);
+refresh();
+slots();
+
+/* Résumé */
+function upd(){
+  var s=val("s"),b=val("b"),t=document.querySelector('input[name="t"]:checked'),o=$("sum");
+  o.textContent="";
+  if(s<0){o.textContent="Choisissez une prestation pour voir le total.";return}
+  var v=CFG.services[s];
+  o.appendChild(el("b",null,v.n+" : "+v.p+" DT"));
+  o.appendChild(document.createElement("br"));
+  o.appendChild(document.createTextNode("Durée : "+v.min+" min"+(b>=0?" · Avec "+CFG.barbers[b]:"")+(dt.value&&t?" · Le "+dt.value.split("-").reverse().join("/")+" à "+t.value:"")));
+}
+
+/* Envoi WhatsApp */
+$("go").addEventListener("click",function(){
+  var s=val("s"),b=val("b"),t=document.querySelector('input[name="t"]:checked'),n=$("fn").value.trim(),p=$("fp").value.trim(),e=$("err");
+  if(s<0)return e.textContent="Choisissez une prestation.";
+  if(b<0)return e.textContent="Choisissez un barbier (ou « Peu importe »).";
+  if(!dt.value)return e.textContent="Choisissez une date.";
+  if(!t)return e.textContent="Choisissez une heure.";
+  if(n.length<2)return e.textContent="Indiquez votre prénom.";
+  if(p.replace(/\D/g,"").length<8)return e.textContent="Indiquez un numéro de téléphone valide.";
+  e.textContent="";
+  var v=CFG.services[s];
+  var msg="Bonjour, je voudrais réserver :\n• "+v.n+" ("+v.p+" DT)\n• Barbier : "+CFG.barbers[b]+"\n• Le "+dt.value.split("-").reverse().join("/")+" à "+t.value+"\n• Nom : "+n+"\n• Tél : "+p;
+  window.open("https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(msg),"_blank","noopener");
+});
+
+/* Admin */
+var W;
+function closeAdm(){$('adm').classList.remove('on')}
+function openAdm(){
+  $('adm').classList.add('on');var p=$('pn');p.textContent='';
+  p.appendChild(el('h3',null,'Espace admin'));
+  var i=document.createElement('input');i.type='password';i.inputMode='numeric';i.placeholder='Code';i.setAttribute('aria-label','Code admin');
+  var m=el('p');m.style.cssText='color:var(--red);font-weight:700;min-height:1.4em;margin:0 0 8px';
+  var b=el('button','btn','Entrer'),c=el('button','btn ghost','Fermer');
+  b.onclick=function(){if(i.value===CFG.code)editor();else m.textContent='Code incorrect.'};
+  i.onkeydown=function(e){if(e.key==='Enter')b.click()};c.onclick=closeAdm;
+  var bar=el('div','ar');bar.appendChild(b);bar.appendChild(c);
+  p.appendChild(i);p.appendChild(m);p.appendChild(bar);i.focus();
+}
+function inp(v,ph,type,cls,fn){var i=document.createElement('input');i.type=type||'text';i.value=v;i.placeholder=ph;i.setAttribute('aria-label',ph);if(cls)i.className=cls;i.oninput=function(){fn(i.value)};return i}
+function shrink(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=400;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,400,400);cb(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)}
+function editor(){
+  W=JSON.parse(JSON.stringify({name:CFG.name,wa:CFG.wa,code:CFG.code,services:CFG.services,team:CFG.team}));
+  var p=$('pn');p.textContent='';
+  p.appendChild(el('h3',null,'Salon'));
+  p.appendChild(inp(W.name,'Nom du salon','text','',function(v){W.name=v}));
+  p.appendChild(inp(W.wa,'Numéro WhatsApp (ex. 21612345678)','tel','',function(v){W.wa=v}));
+  p.appendChild(inp(W.code,'Code admin','text','',function(v){W.code=v}));
+  p.appendChild(el('h3',null,'Tarifs'));
+  p.appendChild(el('p','lead','Prestation, durée (min), prix (DT)'));
+  var sv=el('div'),tm=el('div');
+  function drawS(){sv.textContent='';W.services.forEach(function(s,k){var r=el('div','ar');
+    r.appendChild(inp(s.n,'Prestation','text','',function(v){s.n=v}));
+    r.appendChild(inp(s.min,'Minutes','number','n',function(v){s.min=+v}));
+    r.appendChild(inp(s.p,'Prix en DT','number','n',function(v){s.p=+v}));
+    var x=el('button','btn ghost sm','✕');x.setAttribute('aria-label','Supprimer');x.onclick=function(){W.services.splice(k,1);drawS()};
+    r.appendChild(x);sv.appendChild(r)})}
+  function drawT(){tm.textContent='';W.team.forEach(function(s,k){var r=el('div','ar');
+    var ph=el('label','phb');
+    if(s.img){var im=document.createElement('img');im.src=s.img;im.alt='';ph.appendChild(im)}else ph.appendChild(el('span',null,'+ Photo'));
+    var fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.setAttribute('aria-label','Photo de '+(s.n||'ce barbier'));
+    fi.onchange=function(){if(fi.files[0])shrink(fi.files[0],function(u){s.img=u;drawT()})};
+    ph.appendChild(fi);r.appendChild(ph);
+    var col=el('div');col.style.cssText='flex:1 1 160px;min-width:0';
+    col.appendChild(inp(s.n,'Prénom','text','',function(v){s.n=v}));
+    col.appendChild(inp(s.d,'Description','text','',function(v){s.d=v}));
+    r.appendChild(col);
+    var x=el('button','btn ghost sm','✕');x.setAttribute('aria-label','Supprimer');x.onclick=function(){W.team.splice(k,1);drawT()};
+    r.appendChild(x);tm.appendChild(r)})}
+  p.appendChild(sv);
+  var a1=el('button','btn ghost sm','+ Ajouter une prestation');a1.onclick=function(){W.services.push({n:'',min:30,p:20});drawS()};p.appendChild(a1);
+  p.appendChild(el('h3',null,'Équipe'));p.appendChild(tm);
+  var a2=el('button','btn ghost sm','+ Ajouter un barbier');a2.onclick=function(){W.team.push({n:'',d:''});drawT()};p.appendChild(a2);
+  drawS();drawT();
+  var msg=el('p');msg.style.cssText='font-weight:700;min-height:1.4em';
+  var sb=el('button','btn','Enregistrer et publier'),cb=el('button','btn ghost','Fermer');
+  sb.onclick=function(){save(msg)};cb.onclick=closeAdm;
+  var bar=el('div','ar');bar.appendChild(sb);bar.appendChild(cb);
+  p.appendChild(msg);p.appendChild(bar);
+}
+async function save(msg){
+  W.services=W.services.filter(function(s){return s.n.trim()&&s.p>=0&&s.min>0});
+  W.team=W.team.filter(function(m){return m.n.trim()});
+  if(!W.name.trim()||!W.services.length||!W.team.length){msg.textContent='Il faut un nom, au moins une prestation et un barbier.';return}
+  CFG.name=W.name.trim();CFG.wa=W.wa.replace(/\D/g,'');CFG.code=W.code||'0000';CFG.services=W.services;CFG.team=W.team;
+  refresh();
+  var j=JSON.stringify({name:CFG.name,wa:CFG.wa,code:CFG.code,services:CFG.services,team:CFG.team}).replace(/</g,'\\u003c');
+  var a='<script id="cfg" type="application/json">',i0=SRC.indexOf(a)+a.length,i1=SRC.indexOf('</scr'+'ipt>',i0);
+  var html=SRC.slice(0,i0)+j+SRC.slice(i1);
+  msg.textContent='Publication…';
+  try{
+    var art=window.claude&&await window.claude.use('artifact');
+    if(!art){msg.textContent='Modifié sur cet écran seulement. Pour publier pour tous : ouvrez le site depuis votre compte Claude (propriétaire), ou copiez le texte ci-dessous et envoyez-le à Claude.';var o=$('ta1');if(o)o.remove();var ta=document.createElement('textarea');ta.id='ta1';ta.readOnly=true;ta.value=JSON.stringify({name:CFG.name,wa:CFG.wa,services:CFG.services,team:CFG.team},function(k,v){return k==='img'?undefined:v});ta.style.cssText='width:100%;height:120px;margin-bottom:8px';ta.onclick=function(){ta.select()};msg.parentNode.insertBefore(ta,msg.nextSibling);return}
+    await art.publish(html);msg.textContent='Publié ✓';
+  }catch(e){msg.textContent=(e&&e.code==='conflict')?'Une autre modification vient d’être publiée.':'Publication impossible : '+((e&&e.message)||'erreur')}
+}
+$('ab').onclick=openAdm;
+
+/* Thème */
+$("tg").addEventListener("click",function(){
+  var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+  r.dataset.theme=dark?"light":"dark";
+});
+</script></body></html>
